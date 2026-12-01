@@ -1,18 +1,38 @@
+# 依赖更新约定（与 solarhell/another-kanban、certship 一致）：
+# 每天 09:00（Asia/Shanghai）运行一次，所有版本更新（含大版本）通过
+# multi-ecosystem 组合并成一个 PR；安全更新单独成组。
 version: 2
+
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Asia/Shanghai
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+
 updates:
   - package-ecosystem: uv
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    labels:
+      - python:uv
     groups:
-      python-dependencies:
+      security-dependencies:
+        applies-to: security-updates
         patterns: ["*"]
-        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    labels:
+      - github_actions
     groups:
-      github-actions:
+      security-dependencies:
+        applies-to: security-updates
         patterns: ["*"]
-        update-types: [minor, patch]
